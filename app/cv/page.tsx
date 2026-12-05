@@ -58,11 +58,11 @@ export default async function Page() {
           <div>
 
             <h2 className="text-3xl font-bold">
-              Étudiant en ingénierie
+              Étudiant à l'ECAM
             </h2>
 
             <p className="text-blue-400 mt-2">
-              Ingénierie informatique et développement logiciel
+              3ème année Bachelier en option génie électrique
             </p>
 
             <p className="text-slate-400 mt-4 leading-relaxed">

@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { getProjects } from "@/lib/portfolio"
+import { getProjects, deleteProject } from "@/lib/portfolio"
+import Button from "@/components/Button"
 import { isAdmin } from "@/lib/auth"
 
 export const dynamic = "force-dynamic"
@@ -14,7 +15,7 @@ export default async function Page() {
 
       <section className="max-w-7xl mx-auto px-6 py-16">
 
-        {/* HEADER */}
+        {/* EN-TÊTE */}
 
         <div className="flex flex-wrap items-center
           justify-between gap-6 mb-12">
@@ -49,19 +50,20 @@ export default async function Page() {
 
         </div>
 
-        {/* PROJET COUNTER */}
+        {/* COMPTEUR DE PROJETS */}
 
         <div className="border-t border-slate-800 pt-8 mb-8">
 
           <p className="text-slate-400">
             <span className="text-blue-400 font-bold">
               {projects.length}
-            </span> projets
+            </span>{" "}
+            {projects.length > 1 ? "projets" : "projet"}
           </p>
 
         </div>
 
-        {/* PROJECTS */}
+        {/* LISTE DES PROJETS */}
 
         <div className="grid grid-cols-1
           md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -76,6 +78,8 @@ export default async function Page() {
                 hover:-translate-y-2 transition-all
                 shadow-xl flex flex-col"
             >
+
+              {/* ILLUSTRATION */}
 
               <div className="h-52 bg-gradient-to-br
                 from-blue-950 via-slate-900 to-indigo-950
@@ -98,10 +102,11 @@ export default async function Page() {
 
               </div>
 
+              {/* CONTENU DU PROJET */}
+
               <div className="p-6 flex flex-col flex-1">
 
-                <h2 className="text-2xl font-bold
-                  break-words">
+                <h2 className="text-2xl font-bold break-words">
 
                   {project.title}
 
@@ -115,11 +120,12 @@ export default async function Page() {
 
                 </p>
 
-                <div className="border-t border-slate-800
-                  mt-6 pt-5">
+                {/* LIEN DU PROJET */}
 
-                  {project.url &&
-                    /^https?:\/\//i.test(project.url) && (
+                {project.url &&
+                  /^https?:\/\//i.test(project.url) && (
+
+                    <div className="mt-6">
 
                       <a
                         href={project.url}
@@ -132,9 +138,45 @@ export default async function Page() {
                         Voir le projet ↗
                       </a>
 
-                    )}
+                    </div>
 
-                </div>
+                  )}
+
+                {/* BOUTONS ADMINISTRATEUR */}
+
+                {admin && (
+
+                  <div className="flex flex-wrap gap-3
+                    mt-6 pt-5 border-t border-slate-800">
+
+                    <Link
+                      href={`/portfolio/edit/${project.id}`}
+                      className="bg-slate-800 hover:bg-slate-700
+                        border border-slate-700 text-white
+                        px-4 py-2 rounded-lg"
+                    >
+                      Modifier
+                    </Link>
+
+                    <form action={
+                      deleteProject.bind(null, project.id)
+                    }>
+
+                      <Button
+                        type="submit"
+                        className="bg-red-500/10 text-red-400
+                          border border-red-500/30
+                          px-4 py-2 rounded-lg
+                          hover:bg-red-600 hover:text-white"
+                      >
+                        Supprimer
+                      </Button>
+
+                    </form>
+
+                  </div>
+
+                )}
 
               </div>
 
@@ -144,7 +186,7 @@ export default async function Page() {
 
         </div>
 
-        {/* EMPTY STATE */}
+        {/* AUCUN PROJET */}
 
         {projects.length === 0 && (
 
