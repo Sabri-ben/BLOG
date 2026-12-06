@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# MonBlog - Projet TechnoWeb
 
-## Getting Started
+## Présentation du projet
 
-First, run the development server:
+Ce projet a été réalisé dans le cadre du cours de TechnoWeb à l'ECAM.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+L'objectif était de créer un blog dynamique permettant d'ajouter, de consulter, de modifier et de supprimer du contenu à partir d'une base de données.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Fonctionnalités
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Création, modification et suppression des articles.
+- Gestion du contenu du CV et du portfolio.
+- Inscription, connexion et déconnexion.
+- Gestion des droits administrateur.
+- Consultation du contenu par les visiteurs.
+- Stockage des données dans PostgreSQL.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Seul l'administrateur peut ajouter, modifier ou supprimer du contenu.
 
-## Learn More
+## Technologies utilisées
 
-To learn more about Next.js, take a look at the following resources:
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- PostgreSQL
+- Drizzle ORM
+- Docker
+- Adminer
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Avancement du projet
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Les principales fonctionnalités sont développées en local.
+Le déploiement est en attente des accès à la machine virtuelle.
 
-## Deploy on Vercel
+## Auteur
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sabri Ben Yahya
+ECAM - 3BA Génie électrique
+Année académique 2026-2027
