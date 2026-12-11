@@ -14,7 +14,7 @@ export default function Footer() {
           </h2>
 
           <p className="mt-4 text-sm leading-relaxed">
-            Étudiant en ingénierie passionné par la programmation, la technologie et l'innovation.
+            Étudiant en ingénierie passionné par la programmation, la technologie et l&apos;innovation.
           </p>
         </div>
 

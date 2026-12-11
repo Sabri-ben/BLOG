@@ -105,7 +105,7 @@ export default async function Page() {
                     className="text-blue-400 font-semibold
                       mt-6 hover:text-blue-300"
                   >
-                    Lire l'article →
+                    Lire l&apos;article →
                   </Link>
 
                   {admin && (

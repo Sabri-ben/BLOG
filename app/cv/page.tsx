@@ -58,7 +58,7 @@ export default async function Page() {
           <div>
 
             <h2 className="text-3xl font-bold">
-              Étudiant à l'ECAM
+              Étudiant à l&apos;ECAM
             </h2>
 
             <p className="text-blue-400 mt-2">
@@ -66,7 +66,7 @@ export default async function Page() {
             </p>
 
             <p className="text-slate-400 mt-4 leading-relaxed">
-              Passionné par la programmation, l'informatique
+              Passionné par la programmation, l&apos;informatique
               et les technologies innovantes. Toujours motivé
               pour développer de nouvelles compétences et
               réaliser de nouveaux projets.

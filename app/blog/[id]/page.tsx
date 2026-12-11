@@ -109,7 +109,7 @@ export default async function Page(props: PageProps) {
             className="bg-blue-600 hover:bg-blue-500
               px-6 py-3 rounded-xl font-semibold"
           >
-            Découvrir d'autres articles →
+            Découvrir d&apos;autres articles →
           </Link>
 
         </div>

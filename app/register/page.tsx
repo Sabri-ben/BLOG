@@ -109,7 +109,7 @@ export default function Page() {
             className="text-slate-500
               hover:text-blue-400 text-sm"
           >
-            ← Retour à l'accueil
+            ← Retour à l&apos;accueil
           </Link>
 
         </div>

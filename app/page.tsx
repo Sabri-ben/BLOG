@@ -49,7 +49,7 @@ export default function Page() {
           <p className="text-slate-400 text-lg
             max-w-xl mt-6 leading-relaxed">
 
-            Passionné par l'informatique, la programmation et les nouvelles technologies. Bienvenue sur mon site personnel.
+            Passionné par l&apos;informatique, la programmation et les nouvelles technologies. Bienvenue sur mon site personnel.
 
           </p>
 
@@ -104,13 +104,13 @@ export default function Page() {
 
             <p className="pl-5 text-blue-300">
               profil: <span className="text-green-400">
-                "Étudiant en ingénierie",
+                &quot;Étudiant en ingénierie&quot;,
               </span>
             </p>
 
             <p className="pl-5 text-blue-300">
               passion: <span className="text-green-400">
-                "Technology",
+                &quot;Technology&quot;,
               </span>
             </p>
 
@@ -131,7 +131,7 @@ export default function Page() {
             </p>
 
             <p className="text-slate-500 mt-5">
-              // Toujours apprendre. Toujours construire.
+              {"// Toujours apprendre. Toujours construire."}
             </p>
 
           </div>
@@ -209,7 +209,7 @@ export default function Page() {
             </h3>
 
             <p className="text-slate-400">
-              Articles sur la programmation, l'ingénierie et mon apprentissage.
+              Articles sur la programmation, l&apos;ingénierie et mon apprentissage.
             </p>
 
             <p className="text-blue-400 mt-5">

@@ -35,7 +35,7 @@ export default async function Page(props: PageProps) {
         </p>
 
         <h1 className="text-4xl font-black mt-3">
-          Modifier l'article
+          Modifier l&apos;article
         </h1>
 
         <p className="text-slate-400 mt-3 mb-8">
@@ -58,7 +58,7 @@ export default async function Page(props: PageProps) {
 
             <label className="flex flex-col gap-2 text-sm">
 
-              Contenu de l'article
+              Contenu de l&apos;article
 
               <textarea
                 name="content"

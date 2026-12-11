@@ -51,7 +51,7 @@ export default async function Page(props: PageProps) {
               border-red-500/30 text-red-400
               rounded-xl p-4 mb-6 text-sm">
 
-              Nom d'utilisateur ou mot de passe incorrect.
+              Nom d&apos;utilisateur ou mot de passe incorrect.
 
             </div>
 
@@ -105,7 +105,7 @@ export default async function Page(props: PageProps) {
 
             <p className="text-slate-400 text-sm">
 
-              Vous n'avez pas de compte ?{" "}
+              Vous n&apos;avez pas de compte ?{" "}
 
               <Link
                 href="/register"
@@ -128,7 +128,7 @@ export default async function Page(props: PageProps) {
             className="text-slate-500
               hover:text-blue-400 text-sm"
           >
-            ← Retour à l'accueil
+            ← Retour à l&apos;accueil
           </Link>
 
         </div>

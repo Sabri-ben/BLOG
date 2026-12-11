@@ -50,7 +50,7 @@ export default async function Page() {
             <label className="flex flex-col gap-2
               text-sm font-medium">
 
-              Contenu de l'article
+              Contenu de l&apos;article
 
               <textarea
                 name="content"
@@ -69,7 +69,7 @@ export default async function Page() {
               border-t border-slate-800 pt-6">
 
               <Button type="submit">
-                Publier l'article →
+                Publier l&apos;article →
               </Button>
 
               <Link
