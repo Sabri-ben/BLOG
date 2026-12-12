@@ -2,7 +2,7 @@
 
 ## Présentation du projet
 
-Ce projet a été réalisé dans le cadre du cours de TechnoWeb à l'ECAM.
+Ce projet a été réalisé dans le cadre du cours de TechnoWeb.
 
 L'objectif était de créer un blog dynamique permettant d'ajouter, de consulter, de modifier et de supprimer du contenu à partir d'une base de données.
 
@@ -36,5 +36,5 @@ Le déploiement est en attente des accès à la machine virtuelle.
 ## Auteur
 
 Sabri Ben Yahya
-ECAM - 3BA Génie électrique
+- 3BA Génie électrique
 Année académique 2026-2027
