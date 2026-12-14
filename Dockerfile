@@ -37,6 +37,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
 # Dependances et fichiers de migration
 COPY --from=deps /app/node_modules/drizzle-orm ./node_modules/drizzle-orm
+COPY --from=deps /app/node_modules/bcryptjs ./node_modules/bcryptjs
 COPY --from=builder /app/drizzle ./drizzle
 COPY --from=builder /app/scripts ./scripts
 COPY --from=builder /app/docker-entrypoint.sh ./docker-entrypoint.sh
