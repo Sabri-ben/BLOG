@@ -110,4 +110,3 @@ jobs:
               -f docker-compose.proxy.yaml logs --tail=50 app
 
             exit 1
-            

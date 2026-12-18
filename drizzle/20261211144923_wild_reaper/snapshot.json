@@ -3,17 +3,11 @@
   "version": "10",
   "dialect": "postgres",
   "id": "50970eb7-bc50-43ec-a0d1-f9a59dcbe3fb",
-  "prevIds": [
-    "00000000-0000-0000-0000-000000000000"
-  ],
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
   "footprints": [
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "cv_entries"
-      ],
+      "statementTarget": ["table", "public", "cv_entries"],
       "writes": [
         "s|tbl|public.cv_entries",
         "n|tbl|public.cv_entries",
@@ -22,17 +16,11 @@
         "n|type|public.cv_entries",
         "n|rel|public.cv_entries_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "posts"
-      ],
+      "statementTarget": ["table", "public", "posts"],
       "writes": [
         "s|tbl|public.posts",
         "n|tbl|public.posts",
@@ -41,17 +29,11 @@
         "n|type|public.posts",
         "n|rel|public.posts_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "projects"
-      ],
+      "statementTarget": ["table", "public", "projects"],
       "writes": [
         "s|tbl|public.projects",
         "n|tbl|public.projects",
@@ -60,17 +42,11 @@
         "n|type|public.projects",
         "n|rel|public.projects_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "users"
-      ],
+      "statementTarget": ["table", "public", "users"],
       "writes": [
         "s|tbl|public.users",
         "n|tbl|public.users",
@@ -80,9 +56,7 @@
         "n|rel|public.users_pkey",
         "n|rel|public.users_login_key"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     }
   ],
   "ddl": [
@@ -309,9 +283,7 @@
       "schema": "public",
       "table": "cv_entries",
       "name": "cv_entries_pkey",
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "entityType": "pks"
     },
@@ -319,9 +291,7 @@
       "schema": "public",
       "table": "posts",
       "name": "posts_pkey",
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "entityType": "pks"
     },
@@ -329,9 +299,7 @@
       "schema": "public",
       "table": "projects",
       "name": "projects_pkey",
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "entityType": "pks"
     },
@@ -339,9 +307,7 @@
       "schema": "public",
       "table": "users",
       "name": "users_pkey",
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "entityType": "pks"
     },
@@ -350,9 +316,7 @@
       "table": "users",
       "name": "users_login_key",
       "nameExplicit": false,
-      "columns": [
-        "login"
-      ],
+      "columns": ["login"],
       "nullsNotDistinct": false,
       "entityType": "uniques"
     }

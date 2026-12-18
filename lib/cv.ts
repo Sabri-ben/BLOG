@@ -1,77 +1,87 @@
-"use server"
+﻿"use server";
 
-import { db } from "@/db"
-import { cvEntriesTable } from "@/db/schema"
-import { eq } from "drizzle-orm"
-import { redirect } from "next/navigation"
-import { requireAdmin } from "@/lib/auth"
+import { db } from "@/db";
+import { cvEntriesTable } from "@/db/schema";
+import { eq } from "drizzle-orm";
+import { redirect } from "next/navigation";
+import { requireUser } from "@/lib/auth";
 
 export async function getCVEntries() {
-  return await db.select().from(cvEntriesTable)
+  return await db.select().from(cvEntriesTable);
 }
 
 export async function getCVEntry(id: string) {
-  const entries = await db.select()
+  const entries = await db
+    .select()
     .from(cvEntriesTable)
-    .where(eq(cvEntriesTable.id, id))
+    .where(eq(cvEntriesTable.id, id));
 
-  return entries[0]
+  return entries[0];
 }
 
 export async function createCVEntry(form: FormData) {
-  await requireAdmin()
+  await requireUser();
 
-  const title = String(form.get("title") ?? "")
-  const employer = String(form.get("employer") ?? "")
-  const date = String(form.get("date") ?? "")
-  const description = String(form.get("description") ?? "")
+  const title = String(form.get("title") ?? "");
+  const employer = String(form.get("employer") ?? "");
+  const date = String(form.get("date") ?? "");
+  const description = String(form.get("description") ?? "");
 
-  if (!title.trim() || !employer.trim() ||
-      !date.trim() || !description.trim()) {
-    return
+  if (
+    !title.trim() ||
+    !employer.trim() ||
+    !date.trim() ||
+    !description.trim()
+  ) {
+    return;
   }
 
   await db.insert(cvEntriesTable).values({
     title,
     employer,
     date,
-    description
-  })
+    description,
+  });
 
-  redirect("/cv")
+  redirect("/cv");
 }
 
 export async function editCVEntry(form: FormData) {
-  await requireAdmin()
+  await requireUser();
 
-  const id = String(form.get("id") ?? "")
-  const title = String(form.get("title") ?? "")
-  const employer = String(form.get("employer") ?? "")
-  const date = String(form.get("date") ?? "")
-  const description = String(form.get("description") ?? "")
+  const id = String(form.get("id") ?? "");
+  const title = String(form.get("title") ?? "");
+  const employer = String(form.get("employer") ?? "");
+  const date = String(form.get("date") ?? "");
+  const description = String(form.get("description") ?? "");
 
-  if (!id || !title.trim() || !employer.trim() ||
-      !date.trim() || !description.trim()) {
-    return
+  if (
+    !id ||
+    !title.trim() ||
+    !employer.trim() ||
+    !date.trim() ||
+    !description.trim()
+  ) {
+    return;
   }
 
-  await db.update(cvEntriesTable)
+  await db
+    .update(cvEntriesTable)
     .set({
       title,
       employer,
       date,
-      description
+      description,
     })
-    .where(eq(cvEntriesTable.id, id))
+    .where(eq(cvEntriesTable.id, id));
 
-  redirect("/cv")
+  redirect("/cv");
 }
 
 export async function deleteCVEntry(id: string) {
-  await requireAdmin()
+  await requireUser();
 
-  await db.delete(cvEntriesTable)
-    .where(eq(cvEntriesTable.id, id))
+  await db.delete(cvEntriesTable).where(eq(cvEntriesTable.id, id));
 
-  redirect("/cv")
+  redirect("/cv");
 }

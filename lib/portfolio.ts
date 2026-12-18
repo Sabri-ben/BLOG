@@ -1,97 +1,93 @@
-"use server"
+﻿"use server";
 
-import { db } from "@/db"
-import { projectsTable } from "@/db/schema"
-import { redirect } from "next/navigation"
-import { requireAdmin } from "@/lib/auth"
-import { eq } from "drizzle-orm"
-
+import { db } from "@/db";
+import { projectsTable } from "@/db/schema";
+import { redirect } from "next/navigation";
+import { requireUser } from "@/lib/auth";
+import { eq } from "drizzle-orm";
 
 // Consulter tous les projets
 
 export async function getProjects() {
-  return await db.select().from(projectsTable)
+  return await db.select().from(projectsTable);
 }
-
 
 // Consulter un projet
 
 export async function getProject(id: string) {
-
-  const projects = await db.select()
+  const projects = await db
+    .select()
     .from(projectsTable)
-    .where(eq(projectsTable.id, id))
+    .where(eq(projectsTable.id, id));
 
-  return projects[0]
+  return projects[0];
 }
-
 
 // Ajouter un projet
 
 export async function createProject(form: FormData) {
+  await requireUser();
 
-  await requireAdmin()
+  const title = form.get("title");
+  const description = form.get("description");
+  const url = form.get("url");
 
-  const title = form.get("title")
-  const description = form.get("description")
-  const url = form.get("url")
-
-  if (typeof title !== "string" ||
-      typeof description !== "string" ||
-      !title.trim() ||
-      !description.trim()) {
-    return
+  if (
+    typeof title !== "string" ||
+    typeof description !== "string" ||
+    !title.trim() ||
+    !description.trim()
+  ) {
+    return;
   }
 
   await db.insert(projectsTable).values({
     title: title,
     description: description,
-    url: typeof url === "string" ? url : null
-  })
+    url: typeof url === "string" ? url : null,
+  });
 
-  redirect("/portfolio")
+  redirect("/portfolio");
 }
-
 
 // Modifier un projet
 
 export async function editProject(form: FormData) {
+  await requireUser();
 
-  await requireAdmin()
+  const id = form.get("id");
+  const title = form.get("title");
+  const description = form.get("description");
+  const url = form.get("url");
 
-  const id = form.get("id")
-  const title = form.get("title")
-  const description = form.get("description")
-  const url = form.get("url")
-
-  if (typeof id !== "string" ||
-      typeof title !== "string" ||
-      typeof description !== "string" ||
-      !title.trim() ||
-      !description.trim()) {
-    return
+  if (
+    typeof id !== "string" ||
+    typeof title !== "string" ||
+    typeof description !== "string" ||
+    !title.trim() ||
+    !description.trim()
+  ) {
+    return;
   }
 
-  await db.update(projectsTable)
+  await db
+    .update(projectsTable)
     .set({
       title: title,
       description: description,
-      url: typeof url === "string" ? url : null
+      url: typeof url === "string" ? url : null,
     })
-    .where(eq(projectsTable.id, id))
+    .where(eq(projectsTable.id, id));
 
-  redirect("/portfolio")
+  redirect("/portfolio");
 }
-
 
 // Supprimer un projet
 
 export async function deleteProject(id: string) {
+  await requireUser();
 
-  await requireAdmin()
+  await db.delete(projectsTable).where(eq(projectsTable.id, id));
 
-  await db.delete(projectsTable)
-    .where(eq(projectsTable.id, id))
-
-  redirect("/portfolio")
+  redirect("/portfolio");
 }

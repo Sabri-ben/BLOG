@@ -1,27 +1,30 @@
-import Link from "next/link"
-import { getCurrentUser, logout } from "@/lib/auth"
+import Link from "next/link";
+import { getCurrentUser, logout } from "@/lib/auth";
 
 export default async function Navbar() {
-
-  const user = await getCurrentUser()
+  const user = await getCurrentUser();
 
   return (
-    <nav className="sticky top-0 z-50 bg-slate-950/95
-      backdrop-blur-md border-b border-slate-800">
-
-      <div className="max-w-7xl mx-auto px-6 py-5
-        flex flex-wrap items-center justify-between gap-5">
-
-        <Link href="/" className="text-2xl font-black
-          tracking-tight text-white">
-
+    <nav
+      className="sticky top-0 z-50 bg-slate-950/95
+      backdrop-blur-md border-b border-slate-800"
+    >
+      <div
+        className="max-w-7xl mx-auto px-6 py-5
+        flex flex-wrap items-center justify-between gap-5"
+      >
+        <Link
+          href="/"
+          className="text-2xl font-black
+          tracking-tight text-white"
+        >
           Mon<span className="text-blue-400">Blog</span>
-
         </Link>
 
-        <ul className="flex flex-wrap items-center gap-6
-          text-sm font-medium text-slate-300">
-
+        <ul
+          className="flex flex-wrap items-center gap-6
+          text-sm font-medium text-slate-300"
+        >
           <li>
             <Link href="/" className="hover:text-blue-400">
               Accueil
@@ -45,17 +48,14 @@ export default async function Navbar() {
               Mes projets
             </Link>
           </li>
-
         </ul>
 
         <div className="flex flex-wrap items-center gap-4">
-
           {user ? (
             <>
               <span className="text-sm text-slate-300">
-                Bonjour, <span className="text-blue-400 font-bold">
-                  {user.login}
-                </span>
+                Bonjour,{" "}
+                <span className="text-blue-400 font-bold">{user.login}</span>
               </span>
 
               <form action={logout}>
@@ -88,10 +88,8 @@ export default async function Navbar() {
               </Link>
             </>
           )}
-
         </div>
-
       </div>
     </nav>
-  )
+  );
 }

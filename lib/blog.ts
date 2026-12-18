@@ -1,70 +1,69 @@
-"use server"
+﻿"use server";
 
-import { redirect } from "next/navigation"
-import { db } from "@/db"
-import { postsTable } from "@/db/schema"
-import { eq } from "drizzle-orm"
-import { requireAdmin } from "@/lib/auth"
+import { redirect } from "next/navigation";
+import { db } from "@/db";
+import { postsTable } from "@/db/schema";
+import { eq } from "drizzle-orm";
+import { requireUser } from "@/lib/auth";
 
 export async function getPosts() {
-  return await db.select().from(postsTable)
+  return await db.select().from(postsTable);
 }
 
 export async function getPost(id: string) {
-  const posts = await db.select()
-    .from(postsTable)
-    .where(eq(postsTable.id, id))
+  const posts = await db.select().from(postsTable).where(eq(postsTable.id, id));
 
-  return posts[0]
+  return posts[0];
 }
 
 export async function createPost(form: FormData) {
-  await requireAdmin()
+  await requireUser();
 
-  const title = form.get("title")
-  const content = form.get("content")
+  const title = form.get("title");
+  const content = form.get("content");
 
-  if (typeof title !== "string" ||
-      typeof content !== "string") {
-    return
+  if (typeof title !== "string" || typeof content !== "string") {
+    return;
   }
 
   await db.insert(postsTable).values({
     title: title,
-    content: content
-  })
+    content: content,
+  });
 
-  redirect("/blog")
+  redirect("/blog");
 }
 
 export async function editPost(form: FormData) {
-  await requireAdmin()
+  await requireUser();
 
-  const id = form.get("id")
-  const title = form.get("title")
-  const content = form.get("content")
+  const id = form.get("id");
+  const title = form.get("title");
+  const content = form.get("content");
 
-  if (typeof id !== "string" ||
-      typeof title !== "string" ||
-      typeof content !== "string") {
-    return
+  if (
+    typeof id !== "string" ||
+    typeof title !== "string" ||
+    typeof content !== "string"
+  ) {
+    return;
   }
 
-  await db.update(postsTable)
+  await db
+    .update(postsTable)
     .set({
       title: title,
-      content: content
+      content: content,
     })
-    .where(eq(postsTable.id, id))
+    .where(eq(postsTable.id, id));
 
-  redirect("/blog")
+  redirect("/blog");
 }
 
 export async function deletePost(id: string) {
-  await requireAdmin()
+  await requireUser();
 
-  await db.delete(postsTable)
-    .where(eq(postsTable.id, id))
+  await db.delete(postsTable).where(eq(postsTable.id, id));
 
-  redirect("/blog")
+  redirect("/blog");
 }

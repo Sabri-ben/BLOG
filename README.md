@@ -1,23 +1,23 @@
-﻿# MonBlog - Projet TechnoWeb
+﻿// MonBlog - Projet TechnoWeb
 
-## Présentation du projet
+// Présentation du projet
 
 Ce projet a été réalisé dans le cadre du cours de TechnoWeb.
 
-L'objectif était de créer un blog dynamique permettant d'ajouter, de consulter, de modifier et de supprimer du contenu à partir d'une base de données.
+L'objectif est de créer un blog dynamique permettant d'ajouter, de consulter, de modifier et de supprimer du contenu à partir d'une base de données.
 
-## Fonctionnalités
+// Fonctionnalités
 
-- Création, modification et suppression des articles.
+- Création, consultation, modification et suppression des articles.
 - Gestion du contenu du CV et du portfolio.
 - Inscription, connexion et déconnexion.
-- Gestion des droits administrateur.
 - Consultation du contenu par les visiteurs.
+- Gestion du contenu par les utilisateurs connectés.
 - Stockage des données dans PostgreSQL.
 
-Seul l'administrateur peut ajouter, modifier ou supprimer du contenu.
+Les visiteurs peuvent consulter le contenu du site. Les utilisateurs connectés peuvent ajouter, modifier et supprimer le contenu partagé.
 
-## Technologies utilisées
+// Technologies utilisées
 
 - Next.js
 - React
@@ -28,13 +28,30 @@ Seul l'administrateur peut ajouter, modifier ou supprimer du contenu.
 - Docker
 - Adminer
 
-## Avancement du projet
+// Architecture
 
-Les principales fonctionnalités sont développées en local.
-Le déploiement est en attente des accès à la machine virtuelle.
+Le projet utilise des composants réutilisables pour les boutons, les formulaires, la navigation et le pied de page.
 
-## Auteur
+Les opérations sur la base de données sont réalisées avec Drizzle ORM.
+
+//Configuration
+
+Un fichier .env.example est fourni pour configurer les variables d'environnement.
+
+Le fichier .env contenant les identifiants personnels n'est pas publié sur GitHub.
+
+Pour une exécution dans Docker, utiliser db comme adresse du serveur PostgreSQL dans DATABASE_URL.
+
+// Avancement du projet
+
+Les fonctionnalités principales ont été développées et testées.
+
+La construction de l'image Docker, le démarrage de l'application et les migrations de la base de données ont été vérifiés.
+
+// Auteur
 
 Sabri Ben Yahya
+
 - 3BA Génie électrique
-Année académique 2026-2027
+
+- Année académique 2026-2027

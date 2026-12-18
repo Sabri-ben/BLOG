@@ -1,19 +1,17 @@
-import Link from "next/link"
-import Field from "@/components/Field"
-import { register } from "@/lib/auth"
+import Link from "next/link";
+import Field from "@/components/Field";
+import { register } from "@/lib/auth";
 
 export default function Page() {
-
   return (
-    <div className="min-h-screen bg-slate-950 text-white
-      flex items-center justify-center px-6 py-16">
-
+    <div
+      className="min-h-screen bg-slate-950 text-white
+      flex items-center justify-center px-6 py-16"
+    >
       <div className="w-full max-w-md">
-
         {/* LOGO */}
 
         <div className="text-center mb-8">
-
           <Link href="/" className="text-4xl font-black">
             Mon<span className="text-blue-400">Blog</span>
           </Link>
@@ -21,17 +19,15 @@ export default function Page() {
           <p className="text-slate-400 mt-3">
             Rejoignez mon univers numérique.
           </p>
-
         </div>
 
         {/* REGISTER CARD */}
 
-        <div className="bg-slate-900 border border-slate-800
-          rounded-3xl p-8 shadow-2xl">
-
-          <h1 className="text-3xl font-bold">
-            Créer un compte
-          </h1>
+        <div
+          className="bg-slate-900 border border-slate-800
+          rounded-3xl p-8 shadow-2xl"
+        >
+          <h1 className="text-3xl font-bold">Créer un compte</h1>
 
           <p className="text-slate-400 mt-2 mb-8">
             Commencez par créer votre compte.
@@ -39,9 +35,7 @@ export default function Page() {
 
           {/* FORM */}
 
-          <form action={register}
-            className="flex flex-col gap-6">
-
+          <form action={register} className="flex flex-col gap-6">
             <Field
               label="Nom d'utilisateur"
               name="login"
@@ -78,16 +72,14 @@ export default function Page() {
             >
               Créer un compte →
             </button>
-
           </form>
 
-          <div className="border-t border-slate-800
-            mt-8 pt-6 text-center">
-
+          <div
+            className="border-t border-slate-800
+            mt-8 pt-6 text-center"
+          >
             <p className="text-slate-400 text-sm">
-
               Vous avez déjà un compte ?{" "}
-
               <Link
                 href="/login"
                 className="text-blue-400 font-semibold
@@ -95,15 +87,11 @@ export default function Page() {
               >
                 Se connecter
               </Link>
-
             </p>
-
           </div>
-
         </div>
 
         <div className="text-center mt-8">
-
           <Link
             href="/"
             className="text-slate-500
@@ -111,11 +99,8 @@ export default function Page() {
           >
             ← Retour à l&apos;accueil
           </Link>
-
         </div>
-
       </div>
-
     </div>
-  )
+  );
 }

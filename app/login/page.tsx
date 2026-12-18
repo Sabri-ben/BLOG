@@ -1,25 +1,23 @@
-import Link from "next/link"
-import Field from "@/components/Field"
-import { login } from "@/lib/auth"
+import Link from "next/link";
+import Field from "@/components/Field";
+import { login } from "@/lib/auth";
 
 type PageProps = {
-  searchParams: Promise<{ error?: string }>
-}
+  searchParams: Promise<{ error?: string }>;
+};
 
 export default async function Page(props: PageProps) {
-
-  const { error } = await props.searchParams
+  const { error } = await props.searchParams;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white
-      flex items-center justify-center px-6 py-16">
-
+    <div
+      className="min-h-screen bg-slate-950 text-white
+      flex items-center justify-center px-6 py-16"
+    >
       <div className="w-full max-w-md">
-
         {/* LOGO */}
 
         <div className="text-center mb-8">
-
           <Link href="/" className="text-4xl font-black">
             Mon<span className="text-blue-400">Blog</span>
           </Link>
@@ -27,17 +25,15 @@ export default async function Page(props: PageProps) {
           <p className="text-slate-400 mt-3">
             Votre espace numérique personnel.
           </p>
-
         </div>
 
         {/* LOGIN CARD */}
 
-        <div className="bg-slate-900 border border-slate-800
-          rounded-3xl p-8 shadow-2xl">
-
-          <h1 className="text-3xl font-bold">
-            Bienvenue
-          </h1>
+        <div
+          className="bg-slate-900 border border-slate-800
+          rounded-3xl p-8 shadow-2xl"
+        >
+          <h1 className="text-3xl font-bold">Bienvenue</h1>
 
           <p className="text-slate-400 mt-2 mb-8">
             Connectez-vous à votre compte.
@@ -46,21 +42,18 @@ export default async function Page(props: PageProps) {
           {/* ERROR MESSAGE */}
 
           {error === "1" && (
-
-            <div className="bg-red-500/10 border
+            <div
+              className="bg-red-500/10 border
               border-red-500/30 text-red-400
-              rounded-xl p-4 mb-6 text-sm">
-
+              rounded-xl p-4 mb-6 text-sm"
+            >
               Nom d&apos;utilisateur ou mot de passe incorrect.
-
             </div>
-
           )}
 
           {/* FORM */}
 
           <form action={login} className="flex flex-col gap-6">
-
             <Field
               label="Nom d'utilisateur"
               name="login"
@@ -97,16 +90,14 @@ export default async function Page(props: PageProps) {
             >
               Se connecter →
             </button>
-
           </form>
 
-          <div className="border-t border-slate-800
-            mt-8 pt-6 text-center">
-
+          <div
+            className="border-t border-slate-800
+            mt-8 pt-6 text-center"
+          >
             <p className="text-slate-400 text-sm">
-
               Vous n&apos;avez pas de compte ?{" "}
-
               <Link
                 href="/register"
                 className="text-blue-400 font-semibold
@@ -114,15 +105,11 @@ export default async function Page(props: PageProps) {
               >
                 Inscription
               </Link>
-
             </p>
-
           </div>
-
         </div>
 
         <div className="text-center mt-8">
-
           <Link
             href="/"
             className="text-slate-500
@@ -130,11 +117,8 @@ export default async function Page(props: PageProps) {
           >
             ← Retour à l&apos;accueil
           </Link>
-
         </div>
-
       </div>
-
     </div>
-  )
+  );
 }
